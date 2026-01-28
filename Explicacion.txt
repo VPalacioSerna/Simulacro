@@ -1,0 +1,75 @@
+Funciones Auxiliares y de Estado
+sleep(ms): Crea una pausa artificial. Se usa para simular que el servidor tarda un poco en responder y así poder ver los mensajes de "Cargando".
+
+getCurrentRole(): Revisa el selector de la interfaz para saber si estás navegando como "admin" o como "user". Esto determina qué botones puedes ver (como el de eliminar).
+
+resetForm(): Limpia todos los campos del formulario y quita los mensajes de ayuda, dejando todo como nuevo.
+
+validatePayload(payload): Revisa que los datos escritos (nombre, email y rol) cumplan con reglas básicas antes de enviarlos al servidor (ej: que el nombre no sea muy corto).
+
+fillForm(user): Toma los datos de un usuario existente y los pone dentro de los cuadros de texto del formulario para que puedas editarlos.
+
+Funciones Asíncronas (Peticiones al Servidor)
+isEmailTaken(email, currentId): Usa fetch para preguntar al servidor si ya existe alguien con ese correo. Sirve para evitar que dos personas tengan el mismo email.
+
+fetchUsers(): Es la función principal de carga. Pide al servidor la lista de usuarios considerando la página actual, el tamaño de la página y lo que hayas escrito en el buscador.
+
+createUser(payload): Envía una petición POST al servidor con los datos de un nuevo usuario para guardarlo en la base de datos.
+
+updateUser(id, payload): Envía una petición PUT para reemplazar todos los datos de un usuario específico usando su ID.
+
+patchUser(id, partialPayload): Envía una petición PATCH. A diferencia de la anterior, esta solo cambia los pedacitos de información que tú le digas (ej: solo cambiar el rol sin tocar el nombre).
+
+deleteUser(id): Verifica si eres administrador y, de ser así, envía una petición DELETE para borrar al usuario del servidor.
+
+Funciones de Interfaz (DOM)
+renderUsers(users): Es la encargada de "dibujar" los usuarios en el HTML. Crea los elementos de la lista, les pone el diseño y decide si mostrar el botón de "Eliminar" dependiendo de tu rol.
+
+Eventos (Listeners)
+userForm.addEventListener('submit', ...): Controla qué pasa cuando das clic en "Guardar". Decide si debe crear un usuario nuevo o actualizar uno existente, valida los datos y luego refresca la lista.
+
+searchInput.addEventListener('input', ...): Detecta cuando escribes en el buscador. Tiene un pequeño temporizador (debounce) para no saturar al servidor con peticiones cada vez que presionas una sola tecla.
+
+prevPageBtn y nextPageBtn: Controlan la navegación entre páginas (atrás y adelante), cambiando el número de página y volviendo a llamar a fetchUsers.
+
+
+1. ¿Cómo funciona URLSearchParams?
+En la función fetchUsers, verás que se usa URLSearchParams. Esto sirve para construir la "cola" de la URL (los parámetros de búsqueda) de forma limpia y sin errores de escritura.
+
+Imagina que quieres la página 1, con un límite de 5 usuarios y buscando el nombre "Pepe". En lugar de escribir la URL a mano, haces esto:
+
+JavaScript
+const params = new URLSearchParams();
+params.set('_page', 1);
+params.set('_limit', 5);
+params.set('q', 'Pepe');
+
+// Al final, params.toString() devuelve: "_page=1&_limit=5&q=Pepe"
+El resultado final que recibe el fetch es: /users?_page=1&_limit=5&q=Pepe. El servidor lee eso y sabe exactamente qué enviarte.
+
+2. ¿Cómo se reflejan los cambios entre Usuario y Admin?
+Para que lo que hace un usuario lo vea el administrador (y viceversa), el secreto no está en el código del navegador, sino en la Base de Datos Central (JSON Server).
+
+Aquí está el flujo paso a paso de cómo ocurre esa "magia":
+
+A. La Fuente Única de Verdad
+Ambos (Admin y Usuario) están conectados a la misma URL (API_URL = '/users'). No importa quién haga el cambio, la información vive en un archivo central (normalmente un db.json en este proyecto).
+
+B. El proceso de actualización
+Cuando el usuario crea algo, ocurre este ciclo:
+
+Acción: El usuario llena el formulario y la función createUser(payload) envía un POST al servidor.
+
+Almacenamiento: El servidor recibe los datos y los guarda en el archivo central.
+
+Sincronización: Para que el administrador vea ese cambio, su aplicación debe ejecutar fetchUsers().
+
+Dato clave: En este código, notarás que después de cada createUser, updateUser o deleteUser, siempre se llama al final a await fetchUsers(). Esto obliga a la aplicación a traer la versión más reciente del servidor.
+
+C. ¿Cómo se vería en tiempo real?
+En este proyecto específico, si el Admin quiere ver lo que el usuario acaba de hacer, tiene dos opciones:
+
+Darle clic al botón "Reload" (que activa fetchUsers).
+
+Tener un sistema que refresque la lista cada cierto tiempo.
+
