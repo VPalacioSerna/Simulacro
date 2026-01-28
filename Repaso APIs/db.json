@@ -1,0 +1,42 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "vale",
+      "lastName": "Palacio"
+    },
+    {
+      "id": "2",
+      "name": "sofi",
+      "lastName": "arenas"
+    },
+    {
+      "id": "3",
+      "name": "milo",
+      "lastName": "hernandez"
+    }
+  ],
+  "admin": [
+    {
+      "id": "1",
+      "name": "valentina",
+      "lastName": "serna"
+    },
+    {
+      "id": "2",
+      "name": "valentina",
+      "lastName": "serna"
+    },
+    {
+      "id": "3",
+      "name": "valentina",
+      "lastName": "serna"
+    },
+    {
+      "id": "e923",
+      "name": "vale",
+      "lastname": "palacio",
+      "age": "20"
+    }
+  ]
+}

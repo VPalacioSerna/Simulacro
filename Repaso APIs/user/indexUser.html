@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | User RestorApp</title>
+    <!--Link para bootstrap html-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!--Link para los iconos de Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <header>
+        <!--Inicio de la barra de navegacion-->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-3">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center text-dark" href="#">
+                    <i class="fa-solid fa-utensils text-success me-3"></i>
+                    RestorApp
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active fw-bold text-dark px-3" aria-current="page" href="#">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-secondary px-3" href="#">My Orders</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-secondary px-3" href="#">Profile</a>
+                        </li>
+                    </ul>
+                    <button class="btn btn-sm bg-success bg-opacity-50 fw-medium d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        Log Out
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!--Fin de la barra de navegacion-->
+    </header>
+
+    <!--Inicio de menu-->
+    <main class="flex-grow-1">
+        <div class="container my-5">
+            <div class="row gy-4">                
+                <div class="col-12 col-lg-9">
+                    <!--Inicio barra busqueda filtros-->
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                        <h2 class="fw-bold m-0">Our Menu</h2>
+                        <div class="input-group" style="max-width: 300px;">
+                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                            <input type="text" class="form-control border-start-0" placeholder="Search food...">
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mb-4 overflow-auto pb-2" style="white-space: nowrap;">
+                        <button class="btn btn-dark rounded-pill px-4">All</button>
+                        <button class="btn btn-outline-secondary rounded-pill px-4">Burgers</button>
+                        <button class="btn btn-outline-secondary rounded-pill px-4">Sides</button>
+                        <button class="btn btn-outline-secondary rounded-pill px-4">Drinks</button>
+                    </div>
+                    <!--Fin barra busqueda filtros-->
+
+                    <!--Inicio de cards-->
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100 rounded-4">
+                                <div class="bg-light rounded-top-4 d-flex align-items-center justify-content-center" style="height: 180px;">
+                                    <i class="fa-solid fa-image text-secondary fa-2x"></i>
+                                    <!--Img card-->
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h6 class="fw-bold m-0">Classic Beef Burger</h6>
+                                        <span class="text-success fw-bold">$8.99</span>
+                                    </div>
+                                    <p class="small text-muted mb-3">Premium beef patty with cheddar cheese, lettuce...</p>
+                                    <button class="btn btn-light w-100 mt-auto fw-bold py-2">
+                                        <i class="fa-solid fa-cart-shopping me-2"></i>Add to order
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Fin de cards-->
+                </div>                
+
+                <!--Inicio de Your Order-->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 sticky-lg-top" style="top: 20px;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold m-0">Your Order <span class="badge bg-success rounded-circle"><!--n cantidad-->n</span></h5>
+                            <a href="#" class="small text-muted text-decoration-none">Clear all</a>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-light rounded-3 me-3 flex-shrink-0" style="width: 50px; height: 50px;">
+                                <!--Img "Your order"-->
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="small fw-bold mb-0"><!--Nombre-->Classic Beef</h6>
+                                    <span class="small fw-bold"><!--Precio-->$8.99</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="text-muted my-3">
+
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="fw-medium"><!--Suma-->$12.98</span>
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold fs-5 my-3">
+                            <span>Total</span>
+                            <span class="text-success"><!--Suma-->$14.02</span>
+                        </div>
+
+                        <button class="btn btn-success w-100 py-3 rounded-4 fw-bold shadow-sm">
+                            Confirm Order <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <!--Fin de Your Order-->
+            </div>
+        </div>
+    </main>
+    <!--Fin de menu-->
+
+    <!--Inicio de Footer-->
+    <footer class="bg-white border-top text-black py-3 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-12 col-md-4">
+                    <a class="navbar-brand d-flex align-items-center text-black mb-3" href="#">
+                        <i class="fa-solid fa-utensils text-success me-2"></i>
+                        <span class="fw-bold">RestorApp</span>
+                    </a>
+                    <p class="small text-secondary">
+                        Llevando el mejor sabor de la ciudad directamente a tu mesa. Calidad y rapidez en cada pedido.
+                    </p>
+                    <p class="small text-secondary">© 2026 RestorApp Inc.</p>
+                </div>
+                <div class="col-6 col-md-4 px-md-5">
+                    <h6 class="fw-bold mb-3">Descubrir</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Menú Digital</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Restaurantes</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Ofertas del día</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold mb-3">Soporte</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Centro de ayuda</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Términos de servicio</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small text-secondary">Síguenos en redes</span>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-white"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--Fin de Footer-->
+
+    <!--Link para bootstrap JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
